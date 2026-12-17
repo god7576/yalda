@@ -3,181 +3,308 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>درخت آرزوهای یلدا</title>
 <style>
 *{box-sizing:border-box}
 body{
-margin:0;
-background:radial-gradient(circle at top,#49265f,#160d2b 75%);
-color:white;
-font-family:tahoma;
-text-align:center;
+ margin:0;
+ color:white;
+ font-family:Tahoma,sans-serif;
+ text-align:center;
+ background:radial-gradient(ellipse at 50% 15%,#56316f,#21112f 55%,#090713);
+ min-height:100vh;
+ overflow-x:hidden;
 }
-header{padding:25px 10px}
-h1{color:#ffd98b;font-size:27px}
-header p{color:#e5c9f5;font-size:13px}
-#count{color:#ffe0a0;margin:15px}
+header{padding:25px 12px 5px}
+h1{color:#ffe0a0;font-size:29px;text-shadow:0 0 15px #e8a94e}
+header p{font-size:13px;color:#e8d5f3}
+.stats{color:#ffe3a5;margin:15px;font-size:14px}
 .tree-area{
-position:relative;
-width:95%;
-max-width:420px;
-height:450px;
-margin:auto;
+ position:relative;
+ width:min(96vw,440px);
+ height:490px;
+ margin:0 auto;
+ perspective:900px;
 }
-.tree{width:100%;height:100%}
+.tree{
+ position:absolute;
+ width:100%;
+ height:100%;
+ filter:drop-shadow(0 15px 20px #0008);
+}
 .orbs{position:absolute;inset:0}
 .orb{
-position:absolute;
-width:37px;
-height:37px;
-border-radius:50%;
-border:2px solid #fff4c2;
-box-shadow:0 0 12px currentColor;
-transform:translate(-50%,-50%);
-cursor:pointer;
-font-size:17px;
+ position:absolute;
+ width:39px;height:39px;
+ border-radius:50%;
+ border:2px solid #fff4d0;
+ transform:translate(-50%,-50%);
+ box-shadow:inset -5px -5px 9px #0005,0 0 15px currentColor;
+ display:grid;
+ place-items:center;
+ color:white;
+ font-size:17px;
+ cursor:pointer;
+ animation:float 3s ease-in-out infinite alternate;
+}
+@keyframes float{
+ from{margin-top:-3px}
+ to{margin-top:4px}
 }
 .panel{
-width:92%;
-max-width:390px;
-margin:20px auto;
-padding:20px;
-border:1px solid #8661a0;
-border-radius:20px;
-background:#251638;
+ width:min(92%,400px);
+ margin:18px auto;
+ padding:20px;
+ border:1px solid #9470a9;
+ border-radius:20px;
+ background:linear-gradient(145deg,#352044,#1b1229);
+ box-shadow:0 10px 30px #0006;
 }
 input,textarea{
-width:100%;
-padding:13px;
-margin:7px 0;
-border:1px solid #80619a;
-border-radius:12px;
-background:#160e24;
-color:white;
-font-family:tahoma;
+ display:block;
+ width:100%;
+ padding:13px;
+ margin:10px 0;
+ border:1px solid #80619a;
+ border-radius:12px;
+ background:#160e24;
+ color:white;
+ font:14px Tahoma;
 }
-textarea{height:90px}
-button.submit{
-border:0;
-border-radius:12px;
-padding:13px 20px;
-background:linear-gradient(90deg,#e7a64e,#ffd98b);
-color:#321b35;
-font-weight:bold;
-font-size:15px;
+textarea{height:90px;resize:vertical}
+button{
+ border:0;
+ border-radius:12px;
+ padding:13px 20px;
+ background:linear-gradient(120deg,#e9a94c,#ffe0a0);
+ color:#321b35;
+ font-weight:bold;
+ font-size:14px;
+ cursor:pointer;
 }
-.note{font-size:11px;color:#c9b4d8}
+.secondary{
+ background:#634579;
+ color:white;
+ margin:5px;
+}
+.note{font-size:11px;color:#c9b4d8;line-height:2}
+.people{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:8px;
+}
+.person{
+ background:#523765;
+ border-radius:20px;
+ padding:8px 13px;
+ font-size:12px;
+}
 #popup{
-display:none;
-position:fixed;
-inset:0;
-background:#000c;
-align-items:center;
-justify-content:center;
-padding:20px;
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:10;
+ background:#000c;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
 }
+#popup .panel{margin:0}
+.wish-list{
+ text-align:right;
+ line-height:2.2;
+ font-size:13px;
+}
+.wish-list div{
+ border-bottom:1px solid #654b76;
+ padding:8px;
+}
+footer{padding:25px;color:#b9a2c9;font-size:12px}
 </style>
 </head>
 <body>
 
 <header>
 <h1>🌙 درخت آرزوهای یلدا</h1>
-<p>آرزوهات رو به درخت یلدا بسپار ✨</p>
-<div id="count">🌟 ۰ آرزو روی درخت</div>
+<p>آرزوهایت را به شاخه‌های این درخت بسپار ✨</p>
+<div class="stats" id="count">🌟 ۰ آرزو روی درخت</div>
 </header>
 
 <div class="tree-area">
-<svg class="tree" viewBox="0 0 400 450">
-<path d="M190 440 Q205 350 195 280 L220 280 Q205 365 235 440Z" fill="#9b6039"/>
-<path d="M205 350 L130 265 M210 340 L285 250 M201 300 L165 205 M210 290 L250 195" stroke="#9b6039" stroke-width="13" fill="none" stroke-linecap="round"/>
-<g fill="#26764d" stroke="#65bd81" stroke-width="2">
-<circle cx="200" cy="85" r="65"/>
-<circle cx="135" cy="145" r="65"/>
-<circle cx="265" cy="145" r="65"/>
-<circle cx="200" cy="185" r="75"/>
-<circle cx="115" cy="230" r="52"/>
-<circle cx="285" cy="230" r="52"/>
-<circle cx="200" cy="260" r="65"/>
+<svg class="tree" viewBox="0 0 440 490">
+<defs>
+ <radialGradient id="leaf" cx="35%" cy="25%">
+  <stop stop-color="#83df9a"/>
+  <stop offset=".55" stop-color="#268452"/>
+  <stop offset="1" stop-color="#103b2b"/>
+ </radialGradient>
+ <linearGradient id="wood">
+  <stop stop-color="#58301e"/>
+  <stop offset=".5" stop-color="#bd8050"/>
+  <stop offset="1" stop-color="#63351f"/>
+ </linearGradient>
+</defs>
+<!-- تنه و شاخه‌ها -->
+<path d="M202 470 Q224 370 204 270 L241 270 Q220 380 265 470Z" fill="url(#wood)"/>
+<g stroke="url(#wood)" stroke-width="17" fill="none" stroke-linecap="round">
+ <path d="M216 360 Q160 295 115 245"/>
+ <path d="M220 345 Q285 275 330 230"/>
+ <path d="M215 300 Q165 225 160 170"/>
+ <path d="M227 290 Q265 205 280 160"/>
+ <path d="M216 250 Q205 170 215 105"/>
+</g>
+<!-- برگ‌های حجیم -->
+<g fill="url(#leaf)" stroke="#80c98e" stroke-width="2">
+ <circle cx="220" cy="90" r="67"/>
+ <circle cx="155" cy="145" r="67"/>
+ <circle cx="285" cy="145" r="67"/>
+ <circle cx="110" cy="220" r="55"/>
+ <circle cx="330" cy="220" r="55"/>
+ <circle cx="180" cy="225" r="70"/>
+ <circle cx="265" cy="225" r="70"/>
+ <circle cx="220" cy="180" r="77"/>
+</g>
+<!-- نورهای ریز -->
+<g fill="#ffe5a0">
+ <circle cx="195" cy="72" r="3"/>
+ <circle cx="265" cy="110" r="3"/>
+ <circle cx="130" cy="170" r="3"/>
+ <circle cx="310" cy="190" r="3"/>
+ <circle cx="220" cy="220" r="3"/>
+ <circle cx="165" cy="245" r="3"/>
 </g>
 </svg>
 <div class="orbs" id="orbs"></div>
 </div>
 
 <div class="panel">
-<h3>🎁 آرزوی خودت رو اضافه کن</h3>
-<input id="name" maxlength="30" placeholder="اسم یا لقب تو">
+<h3>🎁 یه آرزو آویزون کن</h3>
+<input id="name" maxlength="30" placeholder="نام یا لقب تو">
 <textarea id="wish" maxlength="250" placeholder="آرزوی قشنگت رو بنویس..."></textarea>
-<button class="submit" onclick="addWish()">آویزان کردن آرزو ✨</button>
-<p class="note">آرزوت به شکل یک دایره رنگی روی درخت قرار می‌گیره.</p>
+<button onclick="addWish()">آویزان کردن آرزو ✨</button>
+<p class="note">آرزوت به شکل یک گوی رنگی روی درخت قرار می‌گیره.</p>
+</div>
+
+<div class="panel">
+<h3>🎄 چه کسانی درخت رو تزئین کردن؟</h3>
+<div class="people" id="people"></div>
+</div>
+
+<div class="panel">
+<h3>💫 آرزوهای این درخت</h3>
+<div class="wish-list" id="wishList"></div>
+</div>
+
+<div class="panel">
+<h3>💌 دعوت از دوستان</h3>
+<p class="note">لینک درخت یلدا رو برای دوستات بفرست.</p>
+<button onclick="shareTree()">اشتراک‌گذاری درخت</button>
 </div>
 
 <div id="popup">
-<div class="panel">
-<h3>✨ آرزوی روی درخت</h3>
-<p id="wishText"></p>
-<p id="wishName" class="note"></p>
-<button class="submit" onclick="closePopup()">بستن</button>
-</div>
+ <div class="panel">
+  <h3>✨ آرزوی روی درخت</h3>
+  <p id="wishText"></p>
+  <p id="wishName" class="note"></p>
+  <button onclick="closePopup()">بستن</button>
+ </div>
 </div>
 
-<footer style="padding:25px;color:#b9a2c9;font-size:12px">
-ساخته شده با عشق ❤️ برای شب یلدا
-</footer>
+<footer>یلدا؛ جایی برای آرزوهای قشنگ ❤️</footer>
 
 <script>
 let wishes=[];
 try{
-wishes=JSON.parse(localStorage.getItem("yalda-wishes")||"[]");
+ wishes=JSON.parse(localStorage.getItem("yalda-wishes")||"[]");
+ if(!Array.isArray(wishes)) wishes=[];
 }catch(e){wishes=[];}
 
-const colors=["#ff5277","#ffc34d","#55d9e8","#b78cff","#ff8c42","#f4e76e"];
+const colors=["#ff5277","#ffc34d","#55d9e8","#b78cff","#ff8c42","#f4e76e","#66d69b"];
 const positions=[
-[50,15],[34,25],[66,25],[23,40],[43,39],
-[58,40],[77,41],[34,54],[50,55],[67,54],
-[20,65],[43,69],[60,68],[80,65],[50,81]
+[50,14],[34,23],[66,23],[23,37],[43,36],
+[58,36],[77,37],[34,51],[50,51],[67,51],
+[20,64],[43,66],[60,66],[80,64],[50,79]
 ];
 
+function save(){
+ localStorage.setItem("yalda-wishes",JSON.stringify(wishes));
+}
+
 function render(){
-const area=document.getElementById("orbs");
-area.innerHTML="";
-wishes.forEach((w,i)=>{
-const p=positions[i%positions.length];
-const orb=document.createElement("button");
-orb.className="orb";
-orb.style.left=p[0]+"%";
-orb.style.top=p[1]+"%";
-orb.style.background=colors[i%colors.length];
-orb.style.color=colors[i%colors.length];
-orb.textContent="✦";
-orb.onclick=()=>showWish(i);
-area.appendChild(orb);
-});
-document.getElementById("count").textContent="🌟 "+wishes.length+" آرزو روی درخت";
+ const area=document.getElementById("orbs");
+ area.innerHTML="";
+ wishes.forEach((w,i)=>{
+  const p=positions[i%positions.length];
+  const orb=document.createElement("button");
+  orb.className="orb";
+  orb.style.left=p[0]+"%";
+  orb.style.top=p[1]+"%";
+  orb.style.background=colors[i%colors.length];
+  orb.style.color=colors[i%colors.length];
+  orb.textContent="✦";
+  orb.title="دیدن آرزو";
+  orb.onclick=()=>showWish(i);
+  area.appendChild(orb);
+ });
+
+ document.getElementById("count").textContent=
+ "🌟 "+wishes.length+" آرزو روی درخت";
+
+ const people=document.getElementById("people");
+ people.innerHTML="";
+ [...new Set(wishes.map(w=>w.name))].forEach(n=>{
+  const person=document.createElement("span");
+  person.className="person";
+  person.textContent="🌟 "+n;
+  people.appendChild(person);
+ });
+
+ const list=document.getElementById("wishList");
+ list.innerHTML="";
+ wishes.forEach((w,i)=>{
+  const item=document.createElement("div");
+  item.textContent="✨ "+w.name+" — "+w.wish;
+  list.appendChild(item);
+ });
 }
 
 function addWish(){
-const name=document.getElementById("name").value.trim();
-const wish=document.getElementById("wish").value.trim();
-if(!name||!wish){
-alert("لطفاً اسم و آرزوت رو بنویس ❤️");
-return;
-}
-wishes.push({name,wish});
-localStorage.setItem("yalda-wishes",JSON.stringify(wishes));
-document.getElementById("name").value="";
-document.getElementById("wish").value="";
-render();
-alert("آرزوت به درخت یلدا اضافه شد! 🌳");
+ const name=document.getElementById("name").value.trim();
+ const wish=document.getElementById("wish").value.trim();
+ if(!name||!wish){
+  alert("لطفاً نام و آرزوت رو بنویس ❤️");
+  return;
+ }
+ if(wishes.length>=300){
+  alert("ظرفیت نمایشی این نسخه پر شده است.");
+  return;
+ }
+ wishes.push({name,wish});
+ save();
+ document.getElementById("name").value="";
+ document.getElementById("wish").value="";
+ render();
+ alert("آرزوت به درخت یلدا اضافه شد! 🌳");
 }
 
 function showWish(i){
-document.getElementById("wishText").textContent=wishes[i].wish;
-document.getElementById("wishName").textContent="از طرف: "+wishes[i].name;
-document.getElementById("popup").style.display="flex";
+ document.getElementById("wishText").textContent=wishes[i].wish;
+ document.getElementById("wishName").textContent="از طرف: "+wishes[i].name;
+ document.getElementById("popup").style.display="flex";
 }
 function closePopup(){
-document.getElementById("popup").style.display="none";
+ document.getElementById("popup").style.display="none";
+}
+function shareTree(){
+ if(navigator.share){
+  navigator.share({title:"درخت آرزوهای یلدا",text:"بیا آرزوت رو به درخت یلدا اضافه کن:",url:location.href});
+ }else if(navigator.clipboard){
+  navigator.clipboard.writeText(location.href).then(()=>alert("لینک کپی شد!"));
+ }else{
+  prompt("لینک درخت یلدا:",location.href);
+ }
 }
 render();
 </script>
