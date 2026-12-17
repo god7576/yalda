@@ -4,236 +4,182 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>یلدا | درخت آرزوها</title>
+<title>درخت آرزوهای یلدا</title>
 <style>
 *{box-sizing:border-box}
 body{
 margin:0;
-font-family:Tahoma,sans-serif;
+background:radial-gradient(circle at top,#49265f,#160d2b 75%);
 color:white;
+font-family:tahoma;
 text-align:center;
-background:linear-gradient(180deg,#090d2b,#251044,#741d48);
-min-height:100vh;
 }
 header{padding:25px 10px}
-h1{color:#ffd36b;font-size:32px}
-header p{color:#ffe0ef}
-.scene{
-height:370px;
+h1{color:#ffd98b;font-size:27px}
+header p{color:#e5c9f5;font-size:13px}
+#count{color:#ffe0a0;margin:15px}
+.tree-area{
 position:relative;
-display:flex;
-align-items:center;
-justify-content:center;
-overflow:hidden;
+width:95%;
+max-width:420px;
+height:450px;
+margin:auto;
 }
-.moon{
-position:absolute;top:25px;right:13%;
-width:65px;height:65px;
+.tree{width:100%;height:100%}
+.orbs{position:absolute;inset:0}
+.orb{
+position:absolute;
+width:37px;
+height:37px;
 border-radius:50%;
-background:#fff2b6;
-box-shadow:0 0 35px #ffe6a0;
-}
-.tree{width:240px;height:330px;position:relative;z-index:2}
-.leaves{
-position:absolute;bottom:45px;left:10px;
-width:220px;height:250px;
-background:linear-gradient(130deg,#10a45c,#03452d);
-clip-path:polygon(50% 0,85% 30%,70% 30%,100% 62%,75% 62%,95% 100%,5% 100%,25% 62%,0 62%,30% 30%,15% 30%);
-filter:drop-shadow(0 0 18px #00d47b);
-}
-.trunk{
-position:absolute;bottom:0;left:103px;
-width:35px;height:90px;
-background:linear-gradient(90deg,#60341f,#b87943,#60341f);
-}
-.light{
-position:absolute;z-index:3;
-width:13px;height:13px;border-radius:50%;
-box-shadow:0 0 15px currentColor;
-animation:blink 1s infinite alternate;
-}
-@keyframes blink{
-to{opacity:.3;transform:scale(.7)}
+border:2px solid #fff4c2;
+box-shadow:0 0 12px currentColor;
+transform:translate(-50%,-50%);
+cursor:pointer;
+font-size:17px;
 }
 .panel{
-background:#ffffff12;
-border:1px solid #ffffff30;
-border-radius:20px;
+width:92%;
+max-width:390px;
+margin:20px auto;
 padding:20px;
-margin:18px auto;
-width:90%;max-width:480px;
+border:1px solid #8661a0;
+border-radius:20px;
+background:#251638;
 }
 input,textarea{
-width:100%;padding:14px;
-margin:8px 0;border:0;
+width:100%;
+padding:13px;
+margin:7px 0;
+border:1px solid #80619a;
 border-radius:12px;
-font-family:Tahoma;font-size:15px;
+background:#160e24;
+color:white;
+font-family:tahoma;
 }
-button{
-background:linear-gradient(90deg,#e83e70,#ff9c43);
-color:white;padding:13px 20px;
-border:0;border-radius:12px;
-font-size:15px;margin:6px;
+textarea{height:90px}
+button.submit{
+border:0;
+border-radius:12px;
+padding:13px 20px;
+background:linear-gradient(90deg,#e7a64e,#ffd98b);
+color:#321b35;
+font-weight:bold;
+font-size:15px;
 }
-.wish{
-background:#ffffff18;
-padding:14px;margin:10px 0;
-border-radius:12px;text-align:right;
-overflow-wrap:anywhere;
+.note{font-size:11px;color:#c9b4d8}
+#popup{
+display:none;
+position:fixed;
+inset:0;
+background:#000c;
+align-items:center;
+justify-content:center;
+padding:20px;
 }
-#fireworks{
-position:fixed;inset:0;
-width:100%;height:100%;
-pointer-events:none;z-index:5;
-}
-footer{padding:25px;color:#ffd9e8}
 </style>
 </head>
 <body>
 
-<canvas id="fireworks"></canvas>
-
 <header>
-<h1>🎄 یلدای آرزوها 🎄</h1>
-<p>آرزویت را بنویس و به درخت یلدا بسپار ❤️</p>
+<h1>🌙 درخت آرزوهای یلدا</h1>
+<p>آرزوهات رو به درخت یلدا بسپار ✨</p>
+<div id="count">🌟 ۰ آرزو روی درخت</div>
 </header>
 
-<div class="scene">
-<div class="moon"></div>
-<div class="tree">
-<div class="leaves"></div>
-<div class="trunk"></div>
-</div>
-</div>
-
-<div class="panel">
-<h2>✨ جشن شب یلدا ✨</h2>
-<button onclick="startFireworks()">🎆 آتش‌بازی</button>
-<button onclick="toggleSound()" id="soundBtn">🔊 روشن کردن صدا</button>
-</div>
-
-<div class="panel">
-<h2>💌 آرزوی خودت را بنویس</h2>
-<input id="name" placeholder="نام شما">
-<textarea id="wishInput" rows="3" placeholder="آرزوی قشنگت چیست؟"></textarea>
-<button onclick="addWish()">🌟 ثبت آرزو</button>
+<div class="tree-area">
+<svg class="tree" viewBox="0 0 400 450">
+<path d="M190 440 Q205 350 195 280 L220 280 Q205 365 235 440Z" fill="#9b6039"/>
+<path d="M205 350 L130 265 M210 340 L285 250 M201 300 L165 205 M210 290 L250 195" stroke="#9b6039" stroke-width="13" fill="none" stroke-linecap="round"/>
+<g fill="#26764d" stroke="#65bd81" stroke-width="2">
+<circle cx="200" cy="85" r="65"/>
+<circle cx="135" cy="145" r="65"/>
+<circle cx="265" cy="145" r="65"/>
+<circle cx="200" cy="185" r="75"/>
+<circle cx="115" cy="230" r="52"/>
+<circle cx="285" cy="230" r="52"/>
+<circle cx="200" cy="260" r="65"/>
+</g>
+</svg>
+<div class="orbs" id="orbs"></div>
 </div>
 
 <div class="panel">
-<h2>❤️ آرزوهای ثبت شده</h2>
-<div id="wishes"></div>
+<h3>🎁 آرزوی خودت رو اضافه کن</h3>
+<input id="name" maxlength="30" placeholder="اسم یا لقب تو">
+<textarea id="wish" maxlength="250" placeholder="آرزوی قشنگت رو بنویس..."></textarea>
+<button class="submit" onclick="addWish()">آویزان کردن آرزو ✨</button>
+<p class="note">آرزوت به شکل یک دایره رنگی روی درخت قرار می‌گیره.</p>
 </div>
 
-<footer>ساخته شده با عشق | یلدا ❤️</footer>
+<div id="popup">
+<div class="panel">
+<h3>✨ آرزوی روی درخت</h3>
+<p id="wishText"></p>
+<p id="wishName" class="note"></p>
+<button class="submit" onclick="closePopup()">بستن</button>
+</div>
+</div>
+
+<footer style="padding:25px;color:#b9a2c9;font-size:12px">
+ساخته شده با عشق ❤️ برای شب یلدا
+</footer>
 
 <script>
-const tree=document.querySelector(".tree");
-for(let i=0;i<35;i++){
-let l=document.createElement("span");
-l.className="light";
-l.style.left=(25+Math.random()*150)+"px";
-l.style.top=(35+Math.random()*210)+"px";
-l.style.background=["#ffdf55","#ff4c80","#48e9ff","#fff"][i%4];
-l.style.animationDelay=Math.random()*2+"s";
-tree.appendChild(l);
-}
+let wishes=[];
+try{
+wishes=JSON.parse(localStorage.getItem("yalda-wishes")||"[]");
+}catch(e){wishes=[];}
 
-const canvas=document.getElementById("fireworks");
-const ctx=canvas.getContext("2d");
-let particles=[];
-function resize(){
-canvas.width=innerWidth;
-canvas.height=innerHeight;
-}
-resize();
-window.addEventListener("resize",resize);
+const colors=["#ff5277","#ffc34d","#55d9e8","#b78cff","#ff8c42","#f4e76e"];
+const positions=[
+[50,15],[34,25],[66,25],[23,40],[43,39],
+[58,40],[77,41],[34,54],[50,55],[67,54],
+[20,65],[43,69],[60,68],[80,65],[50,81]
+];
 
-function burst(){
-let x=Math.random()*canvas.width;
-let y=70+Math.random()*canvas.height*.45;
-let color=["#ffcc55","#ff438b","#55eaff","#fff"][Math.floor(Math.random()*4)];
-for(let i=0;i<55;i++){
-let a=Math.PI*2*i/55;
-let speed=1+Math.random()*4;
-particles.push({
-x,y,vx:Math.cos(a)*speed,
-vy:Math.sin(a)*speed,life:70,color
+function render(){
+const area=document.getElementById("orbs");
+area.innerHTML="";
+wishes.forEach((w,i)=>{
+const p=positions[i%positions.length];
+const orb=document.createElement("button");
+orb.className="orb";
+orb.style.left=p[0]+"%";
+orb.style.top=p[1]+"%";
+orb.style.background=colors[i%colors.length];
+orb.style.color=colors[i%colors.length];
+orb.textContent="✦";
+orb.onclick=()=>showWish(i);
+area.appendChild(orb);
 });
-}
-}
-function animate(){
-ctx.clearRect(0,0,canvas.width,canvas.height);
-particles=particles.filter(p=>p.life>0);
-particles.forEach(p=>{
-p.x+=p.vx;p.y+=p.vy;
-p.vy+=.035;p.life--;
-ctx.globalAlpha=p.life/70;
-ctx.fillStyle=p.color;
-ctx.beginPath();
-ctx.arc(p.x,p.y,2.5,0,Math.PI*2);
-ctx.fill();
-});
-ctx.globalAlpha=1;
-requestAnimationFrame(animate);
-}
-animate();
-function startFireworks(){
-for(let i=0;i<5;i++)setTimeout(burst,i*350);
-}
-
-let audio=null,soundOn=false;
-function toggleSound(){
-if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();
-if(audio.state==="suspended")audio.resume();
-soundOn=!soundOn;
-document.getElementById("soundBtn").textContent=
-soundOn?"🔇 خاموش کردن صدا":"🔊 روشن کردن صدا";
-if(soundOn)playTone();
-}
-function playTone(){
-if(!soundOn)return;
-let osc=audio.createOscillator();
-let gain=audio.createGain();
-osc.type="sine";
-osc.frequency.value=440+Math.random()*400;
-gain.gain.setValueAtTime(.08,audio.currentTime);
-gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.25);
-osc.connect(gain);gain.connect(audio.destination);
-osc.start();osc.stop(audio.currentTime+.25);
-setTimeout(playTone,900);
-}
-
-function loadWishes(){
-let data=JSON.parse(localStorage.getItem("yaldaWishes")||"[]");
-let box=document.getElementById("wishes");
-box.innerHTML="";
-data.forEach(w=>{
-let div=document.createElement("div");
-div.className="wish";
-let name=document.createElement("strong");
-name.textContent="❤️ "+w.name;
-let p=document.createElement("p");
-p.textContent=w.text;
-div.append(name,p);
-box.appendChild(div);
-});
+document.getElementById("count").textContent="🌟 "+wishes.length+" آرزو روی درخت";
 }
 
 function addWish(){
-let name=document.getElementById("name").value.trim();
-let wish=document.getElementById("wishInput").value.trim();
+const name=document.getElementById("name").value.trim();
+const wish=document.getElementById("wish").value.trim();
 if(!name||!wish){
-alert("نام و آرزویت را بنویس!");
+alert("لطفاً اسم و آرزوت رو بنویس ❤️");
 return;
 }
-let data=JSON.parse(localStorage.getItem("yaldaWishes")||"[]");
-data.unshift({name:name,text:wish});
-localStorage.setItem("yaldaWishes",JSON.stringify(data));
-document.getElementById("wishInput").value="";
-loadWishes();
-alert("آرزویت ثبت شد ❤️");
+wishes.push({name,wish});
+localStorage.setItem("yalda-wishes",JSON.stringify(wishes));
+document.getElementById("name").value="";
+document.getElementById("wish").value="";
+render();
+alert("آرزوت به درخت یلدا اضافه شد! 🌳");
 }
-loadWishes();
+
+function showWish(i){
+document.getElementById("wishText").textContent=wishes[i].wish;
+document.getElementById("wishName").textContent="از طرف: "+wishes[i].name;
+document.getElementById("popup").style.display="flex";
+}
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+render();
 </script>
 </body>
 </html>
